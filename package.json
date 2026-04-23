@@ -1,0 +1,24 @@
+{
+  "name": "example-chess-hero-gcp-ts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A perpetual chess game — Resonate TypeScript durable workflow on Google Cloud Functions Gen 2, with live state streamed to the browser via Firestore.",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "npm run build && npx functions-framework --target=handler --port=8080 --source=dist/index.js"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "^7.10.0",
+    "@resonatehq/gcp": "^0.2.0",
+    "@resonatehq/sdk": "^0.10.0",
+    "chess.js": "^1.0.0-beta.8",
+    "js-chess-engine": "^1.0.2"
+  },
+  "devDependencies": {
+    "@google-cloud/functions-framework": "^4.0.0",
+    "@types/node": "^20",
+    "typescript": "^5"
+  }
+}

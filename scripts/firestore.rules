@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The chess/live doc is world-readable (hero page subscriber), but only
+    // the worker's service account may write to it. Direct browser writes
+    // are rejected by these rules regardless of authenticated state.
+    match /chess/live {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

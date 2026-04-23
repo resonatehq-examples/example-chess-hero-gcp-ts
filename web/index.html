@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chess Hero — Resonate live demo</title>
+    <style>
+      body {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        background: #0a0a0a;
+        color: #e5e5e5;
+        margin: 0;
+        padding: 2rem;
+        line-height: 1.5;
+      }
+      main { max-width: 680px; margin: 0 auto; }
+      h1 { font-weight: 500; letter-spacing: 0.02em; }
+      pre { background: #111; padding: 1rem; border-radius: 6px; }
+      .meta { color: #888; font-size: 0.9rem; }
+      .move { color: #8bd; }
+      .mate { color: #f77; font-weight: bold; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>♜ Chess Hero</h1>
+      <p class="meta">
+        A perpetual chess game running as a Resonate durable workflow on a
+        Google Cloud Function. State is written to Firestore between each move;
+        this page subscribes to the live document. Reload at any time — the
+        workflow resumes from where it left off.
+      </p>
+      <pre id="fen">loading…</pre>
+      <p>
+        <span id="turn" class="meta"></span>
+        <span id="lastMove" class="move"></span>
+        <span id="result" class="mate"></span>
+      </p>
+      <p class="meta">Move <span id="moveCount">—</span> · updated <span id="updatedAt">—</span></p>
+    </main>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getFirestore,
+        doc,
+        onSnapshot,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+      // Fill in your project's config. The apiKey is safe to publish — access is
+      // gated by Firestore security rules, not the key.
+      const firebaseConfig = {
+        apiKey: "REPLACE_ME",
+        projectId: "REPLACE_ME",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      onSnapshot(doc(db, "chess", "live"), (snap) => {
+        const s = snap.data();
+        if (!s) return;
+        document.getElementById("fen").textContent = s.fen;
+        document.getElementById("turn").textContent =
+          s.turn === "w" ? "White to move." : "Black to move.";
+        document.getElementById("lastMove").textContent = s.lastMove
+          ? ` Last: ${s.lastMove.from}→${s.lastMove.to}${s.lastMove.captured ? " ×" : ""}.`
+          : "";
+        document.getElementById("moveCount").textContent = s.moveCount;
+        document.getElementById("updatedAt").textContent = new Date(
+          s.updatedAt,
+        ).toLocaleTimeString();
+        document.getElementById("result").textContent = s.result
+          ? ` ${s.result === "draw" ? "Draw." : s.result + " wins."}`
+          : "";
+      });
+    </script>
+  </body>
+</html>

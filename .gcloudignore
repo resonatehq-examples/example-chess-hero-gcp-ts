@@ -1,0 +1,9 @@
+.gcloudignore
+.git
+.gitignore
+node_modules
+web
+scripts
+doc
+assets
+*.md
