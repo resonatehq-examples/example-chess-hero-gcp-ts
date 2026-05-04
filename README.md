@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.png">
+    <img alt="Chess Hero on GCP — Resonate example" src="./assets/banner-dark.png">
+  </picture>
+</p>
+
 # Chess Hero — Resonate on GCP with live browser output
 
 A perpetual chess game, played by two AI opponents, running as a **single durable Resonate workflow** on Google Cloud Functions Gen 2. Move-by-move state is written to Firestore; the browser subscribes directly and renders the game live. No SSE gateway, no long-lived service on the worker side.
